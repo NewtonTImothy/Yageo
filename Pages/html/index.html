@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yage-O Veins Trading</title>
+    <link rel="icon" type="image/png" href="../../Pictures/logo.png">
+    <link rel="stylesheet" href="../css/home.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="../../Pictures/logo.png" alt="Yage-O Veins Trading Logo">
+                <span>Yage-O Veins Trading</span>
+            </div>
+            <div class="hamburger" id="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links">
+                <li class="close-btn" id="close-menu" style="text-align:right;">
+                    <button aria-label="Close menu" style="background:none;border:none;font-size:2rem;color:#fff;cursor:pointer;">&times;</button>
+                </li>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="service.html">Services</a></li>
+                <li><a href="training.html">Training</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="Bookusnow.html">Book Us Now</a></li>
+                <li class="admin-link">
+                    <a href="#" onclick="openAdminLogin()" class="admin-gear">
+                        <i class="fas fa-cog"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Yage-O Veins Trading</h1>
+            <h2>Serving You Professionally</h2>
+            <p>Professional SME consultancy services in Papua New Guinea.</p>
+            <div class="hero-buttons">
+                <a href="service.html" class="btn btn-yellow">Explore Services &rarr;</a>
+                <a href="contact.html" class="btn btn-green">Contact Us &rarr;</a>
+            </div>
+        </div>
+        <div class="hero-slideshow">
+            <div class="hero-slide active" style="background-image: url('../../Pictures/hero/Background.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('../../Pictures/hero/serviceshero.jpg');"></div>
+            <!--<div class="hero-slide" style="background-image: url('../../Pictures/hero/group.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('../../Pictures/hero/Certificate.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('../../Pictures/hero/Certificate2.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('../../Pictures/hero/female.jpg');"></div>
+           <div class="hero-slide" style="background-image: url('../../Pictures/hero/male.jpg');"></div>-->
+        </div>
+        <div class="slideshow-arrows">
+            <button class="arrow-btn prev-arrow" aria-label="Previous slide">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+            <button class="arrow-btn next-arrow" aria-label="Next slide">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </button>
+        </div>
+    </section>
+    
+    <!-- About Section with Feature Cards -->
+    <section class="about-section">
+        <h2>About Yage-O Veins Trading</h2>
+        <p class="about-desc">We are a Papua New Guinea-based business consultancy firm specializing in Small and Medium Enterprise (SME) services.</p>
+        <div class="features">
+            <div class="feature-card service-bg">
+                <div class="feature-overlay"></div>
+                <h3>24/7 Service</h3>
+                <p>Always Available</p>
+            </div>
+            <div class="feature-card ipa-bg">
+                <div class="feature-overlay"></div>
+                <h3>Registered with IPA</h3>
+                <p>Fully Compliant</p>
+            </div>
+            <div class="feature-card reach-bg">
+                <div class="feature-overlay"></div>
+                <h3>National Reach</h3>
+                <p>PNG Wide</p>
+            </div>
+        </div>
+    </section>
+    <!-- Brief Sections for Other Pages -->
+    <section class="home-briefs">
+        <div class="brief-card">
+            <h2>About Us</h2>
+            <p>Yage-O Veins Trading is dedicated to empowering Papua New Guinea's entrepreneurs and SMEs with expert consultancy, business registration, and strategic support. Our experienced team is passionate about helping you succeed.</p>
+            <a href="about.html" class="brief-link">Learn More &rarr;</a>
+        </div>
+        <div class="brief-card">
+            <h2>Our Services</h2>
+            <p>We offer a comprehensive range of SME services including IPA & IRC registration, business plan writing, import/export guidance, branding, and digital marketing. Let us help you grow and thrive in PNG's competitive market.</p>
+            <a href="service.html" class="brief-link">Explore Services &rarr;</a>
+        </div>
+        <div class="brief-card">
+            <h2>Training & Workshops</h2>
+            <p>Join our hands-on workshops and training programs to gain essential business skills, learn about online registration, importing, and loan applications. We equip you with practical knowledge for real-world success.</p>
+            <a href="training.html" class="brief-link">View Training &rarr;</a>
+        </div>
+    </section>
+    <!-- Successful Clients Section -->
+    <section class="successful-clients">
+        <div class="clients-header">
+            <h2>Our Successful Clients</h2>
+            <p>Discover how we've helped businesses across Papua New Guinea achieve their goals and grow their enterprises.</p>
+        </div>
+        <div class="clients-grid">
+            <div class="client-card">
+                <div class="client-image">
+                    <img src="../../Pictures/Resize.jpg" alt="John Marape - Marape Trading Co.">
+                </div>
+                <div class="client-content">
+                    <h3>SHINE STAR JOLLY  LEARNING</h3>
+                    <p class="client-business">Yasubi
+                        <br>Okapa District</br>
+                        <br>Eastern Highlands Province</br>
+                    </p>
+                    <p class="client-achievement">Shine Star Jolly Phonics is now fully registered and operating, providing quality early-learning literacy programs in the Okapa area. We appreciate their trust in our services and commend their commitment to improving children’s education in the community.</p>
+                    <div class="client-stats">
+                        <span class="stat">
+                            <!--<strong>Student Population</strong> 200-->
+                        </span>
+                        <span class="stat">
+                            <!--<strong>Staffs</strong> 4-->
+                        </span>
+                    </div>
+                    <div class="client-quote">
+                        We sincerely thank the consultancy for guiding us through the entire registration process and helping us establish our learning program. Your support made it easier for us to begin serving children in our community.
+                    </div>
+                </div>
+            </div>
+
+            <div class="client-card">
+                <div class="client-image">
+                    <img src="../../Pictures/power.jpg" alt="Sarah Peter - Highlands Import Export">
+                </div>
+                <div class="client-content">
+                    <h3>Suprise Transport Services</h3>
+                    <p class="client-business">Mr. Kumara Jack Inamba</p>
+                    <p class="client-achievement">
+                        Suprise Transport Services is an officially registered and active transport provider serving the Okapa–Goroka route. We value their partnership and acknowledge their dedication to delivering safe and reliable transportation for local travelers.
+                        .</p>
+                    <div class="client-stats">
+                        <span class="stat">
+                            <!--<strong>Monthly Imports:</strong> K200,000
+                        </span>
+                        <span class="stat">
+                            <strong>Markets:</strong> 5 Provinces
+                        </span>-->
+                    </div>
+                    <div class="client-quote">
+                        We appreciate the consultancy for making our business registration smooth and stress-free. Your assistance has allowed us to operate confidently and provide reliable transport services along the Okapa–Goroka route.
+                    </div>
+                </div>
+            </div>
+
+            <div class="client-card">
+                <div class="client-image">
+                    <img src="../../Pictures/KRAVEK.png" alt="Michael Simon - Simon's Digital Solutions">
+                </div>
+                <div class="client-content">
+                    <h3>KRAYEK MINIOR CIVIL CONSTRUCTION</h3>
+                    <p class="client-business">WRAGORY DALCYUS
+                        <BR>East Sepik</BR>
+                    </p>
+                    <p class="client-achievement">KRAYEK MINIOR Civil Construction is successfully operating after completing its business registration and setup. We are grateful for their confidence in our consultancy and admire their contribution to infrastructure development in East Sepik.</p>
+                    <div class="client-stats">
+                        <span class="stat">
+                            <!--<strong>Client Base:</strong> 50+-->
+                        </span>
+                        <span class="stat">
+                            <!--<strong>Monthly Revenue:</strong> K25,000-->
+                        </span>
+                    </div>
+                    <div class="client-quote">
+                        We are grateful for the consultancy’s professional help in setting up our business. Your guidance has enabled us to operate legally and focus on delivering quality civil construction services in East Sepik.
+                    </div>
+                </div>
+            </div>
+
+            <div class="client-card">
+                <div class="client-image">
+                    <img src="../../Pictures/ORANGE.png" alt="Newton Timothy - Naltiks Codtech">
+                </div>
+                <div class="client-content">
+                    <h3>DIIRI FAMILY BUSINESS GROUP (INC)</h3>
+                    <p class="client-business">BELDEN DOGONASI</p>
+                    <p class="client-achievement">he DIIRI Family Business Group (Inc) is now established and functioning as a recognized business entity in Bougainville. We appreciate the opportunity to support their journey and respect their commitment to creating sustainable family-driven ventures.</p>
+                    <div class="client-stats">
+                        <span class="stat">
+                            <!--<strong>Events Catered:</strong> 200+
+                        </span>
+                        <span class="stat">
+                            <strong>Team Size:</strong> 8 Staff-->
+                        </span>
+                    </div>
+                    <div class="client-quote">
+                        Thank you to the consultancy for your continuous support and for helping us formalize our family business. Your assistance has empowered us to grow and confidently manage our operations in Bougainville.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="clients-cta">
+            <h3>Ready to Join Our Success Stories?</h3>
+            <p>Let us help you achieve your business goals and become our next success story.</p>
+            <div class="cta-buttons">
+                <a href="service.html" class="btn btn-yellow">View Our Services</a>
+                <a href="contact.html" class="btn btn-green">Get Started Today</a>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3><i class="footer-icon"></i> Yage-O Veins Trading</h3>
+                <p>Serving Papua New Guinea with professional SME consultancy services. We help businesses grow and succeed through strategic planning, training, and comprehensive business development solutions.</p>
+                <p><span class="footer-contact-icon">📞</span> +675 74467511</p>
+                <p><span class="footer-contact-icon">✉️</span> smeconsultancy47@gmail.com</p>
+                <p><span class="footer-contact-icon">📍</span> K91 Building, Kainantu, EHP</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="training.html">Training</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Connect With Us</h4>
+                <ul>
+                    <li><span class="footer-social-icon"> 
+                        <!-- Facebook SVG -->
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffd600" style="vertical-align:middle;"><path d="M22.675 0h-21.35C.595 0 0 .592 0 1.326v21.348C0 23.408.595 24 1.325 24h11.495v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.406 24 24 23.408 24 22.674V1.326C24 .592 23.406 0 22.675 0"/></svg>
+                    </span>
+                    <a href="https://www.facebook.com/profile.php?id=61569883771817">Facebook</a></li>
+
+                    <li><span class="footer-social-icon"> 
+                        <!-- WhatsApp SVG -->
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffd600" style="vertical-align:middle;"><path d="M22.675 0h-21.35C.595 0 0 .592 0 1.326v21.348C0 23.408.595 24 1.325 24h11.495v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.406 24 24 23.408 24 22.674V1.326C24 .592 23.406 0 22.675 0"/></svg>
+                    </span>
+                    <a href="+675 81680502">WhatsApp</a></li>
+                    <li><span class="footer-social-icon">
+                        <!-- Email SVG -->
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffd600" style="vertical-align:middle;"><path d="M12 13.065L2.4 6.6V18h19.2V6.6L12 13.065zM12 11.065L21.6 4.6H2.4L12 11.065z"/></svg>
+                    </span>
+                    <a href="mailto:smeconsultancy47@gmail.com">Email Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <hr>
+            <p>&copy; 2025 Yage-O Veins Trading. All rights reserved.</p>
+            <p class="footer-tagline">Serving Papua New Guinea with professional excellence</p>
+        </div>
+    </footer>
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="admin-modal">
+        <div class="admin-modal-content">
+            <div class="admin-modal-header">
+                <h2><i class="fas fa-lock"></i> Admin Access</h2>
+                <span class="admin-close" onclick="closeAdminLogin()">&times;</span>
+            </div>
+            <div class="admin-modal-body">
+                <div class="admin-logo">
+                    <img src="../../Pictures/logo.png" alt="Yage-O Veins Trading Logo">
+                    <h3>Yage-O Veins Trading</h3>
+                    <p>Administrative Dashboard</p>
+                </div>
+                <form id="adminLoginForm" class="admin-login-form">
+                    <div class="form-group">
+                        <label for="adminUsername">
+                            <i class="fas fa-user"></i> Username
+                        </label>
+                        <input type="text" id="adminUsername" name="username" required placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">
+                            <i class="fas fa-key"></i> Password
+                        </label>
+                        <input type="password" id="adminPassword" name="password" required placeholder="Enter password">
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe" name="remember">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                    </div>
+                    <button type="submit" class="admin-login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                <div class="admin-help">
+                    <p><i class="fas fa-info-circle"></i> Contact system administrator for access credentials</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../JavaScript/ui.js"></script>
+    <script src="../JavaScript/navigation.js"></script>
+    <script src="../JavaScript/home.js"></script>
+    <script src="../JavaScript/admin-login.js"></script>
+</body>
+</html> 

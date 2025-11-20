@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Yage-O Veins Trading</title>
+    <link rel="icon" type="image/png" href="../../Pictures/logo.png">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/services.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="../../Pictures/logo.png" alt="Yage-O Veins Trading Logo">
+                <span>Yage-O Veins Trading</span>
+            </div>
+            <div class="hamburger" id="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links">
+                <li class="close-btn" id="close-menu" style="text-align:right;">
+                    <button aria-label="Close menu" style="background:none;border:none;font-size:2rem;color:#fff;cursor:pointer;">&times;</button>
+                </li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="service.html" class="active">Services</a></li>
+                <li><a href="training.html">Training</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="Bookusnow.html">Book Us Now</a></li>
+                <li class="admin-link">
+                    <a href="#" onclick="openAdminLogin()" class="admin-gear">
+                        <i class="fas fa-cog"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="services-section">
+        <div class="services-container">
+            <div class="services-header">
+                <h1>Services We Provide</h1>
+                <p>Choose from our comprehensive range of SME consultancy services designed to help your business succeed in Papua New Guinea.</p>
+                
+                <!-- Service Type Dropdown -->
+                <div class="service-dropdown-container">
+                    <div class="service-dropdown">
+                        <button class="service-dropdown-btn" id="serviceDropdownBtn">
+                            <span class="dropdown-text">Select Service Type</span>
+                            <i class="fas fa-chevron-down dropdown-icon"></i>
+                        </button>
+                        <div class="service-dropdown-menu" id="serviceDropdownMenu">
+                            <a href="#core-sme" class="dropdown-item" data-category="core-sme">
+                                <div class="dropdown-item-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.828A2 2 0 0 0 18.414 7.414l-3.828-3.828A2 2 0 0 0 13.172 2H7z" stroke="#ffd600" stroke-width="2" fill="none"/><rect x="8" y="13" width="8" height="2" rx="1" fill="#ffd600"/><rect x="8" y="17" width="5" height="2" rx="1" fill="#ffd600"/></svg>
+                                </div>
+                                <div class="dropdown-item-content">
+                                    <h4>Core SME Services</h4>
+                                    <p>Business registration, planning, and essential services</p>
+                                </div>
+                            </a>
+                            <a href="#business-dev" class="dropdown-item" data-category="business-dev">
+                                <div class="dropdown-item-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 17l8-8 8 8" stroke="#ffd600" stroke-width="2" fill="none"/><path d="M12 9V21" stroke="#ffd600" stroke-width="2" fill="none"/></svg>
+                                </div>
+                                <div class="dropdown-item-content">
+                                    <h4>Business Development</h4>
+                                    <p>Strategic planning, financial consulting, and scaling</p>
+                                </div>
+                            </a>
+                            <a href="#training-prog" class="dropdown-item" data-category="training-prog">
+                                <div class="dropdown-item-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3L2 9l10 6 10-6-10-6z" stroke="#ffd600" stroke-width="2" fill="none"/><path d="M2 9v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9" stroke="#ffd600" stroke-width="2" fill="none"/><path d="M6 17v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2" stroke="#ffd600" stroke-width="2" fill="none"/></svg>
+                                </div>
+                                <div class="dropdown-item-content">
+                                    <h4>Training Programs</h4>
+                                    <p>Workshops, tutorials, and skill development</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Core SME Services -->
+            <div id="core-sme" class="service-category core-sme">
+                <div class="service-category-header">
+                    <span class="icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M7 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.828A2 2 0 0 0 18.414 7.414l-3.828-3.828A2 2 0 0 0 13.172 2H7z" stroke="#ffd600" stroke-width="2" fill="none"/><rect x="8" y="13" width="8" height="2" rx="1" fill="#ffd600"/><rect x="8" y="17" width="5" height="2" rx="1" fill="#ffd600"/></svg>
+                    </span>
+                    <h3>Core SME Services</h3>
+                </div>
+                
+                <div class="service-grid">
+                    <div class="service-card">
+                        <div class="service-icon"></div>
+                        <h4>IPA & IRC Registration</h4>
+                        <p class="service-description">Complete business registration with Investment Promotion Authority and Internal Revenue Commission. We handle all paperwork and ensure compliance.</p>
+                        <div class="service-features">
+                            <span>✓ Full Registration Process</span>
+                            <span>✓ Compliance Assurance</span>
+                            <span>✓ Document Preparation</span>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"></div>
+                        <h4>Business Plan Writing</h4>
+                        <p class="service-description">Professional business plan development for funding and strategic planning. Comprehensive market analysis and financial projections.</p>
+                        <div class="service-features">
+                            <span>✓ Market Analysis</span>
+                            <span>✓ Financial Projections</span>
+                            <span>✓ Executive Summary</span>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"></div>
+                        <h4>Import/Export Guidance</h4>
+                        <p class="service-description">Comprehensive guidance for international trade operations. From documentation to customs procedures.</p>
+                        <div class="service-features">
+                            <span>✓ Customs Procedures</span>
+                            <span>✓ Documentation Support</span>
+                            <span>✓ Trade Compliance</span>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"></div>
+                        <h4>Ticketing & Passport Lodging</h4>
+                        <p class="service-description">Assistance with travel documentation and booking services. We handle visa applications and travel arrangements.</p>
+                        <div class="service-features">
+                            <span>✓ Visa Applications</span>
+                            <span>✓ Travel Bookings</span>
+                            <span>✓ Document Processing</span>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"></div>
+                        <h4>Facebook Marketing</h4>
+                        <p class="service-description">Social media marketing strategies and campaign management. Boost your online presence and reach more customers.</p>
+                        <div class="service-features">
+                            <span>✓ Content Creation</span>
+                            <span>✓ Campaign Management</span>
+                            <span>✓ Analytics Reports</span>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"></div>
+                        <h4>Logo Design</h4>
+                        <p class="service-description">Professional branding and logo design services. Create a memorable brand identity for your business.</p>
+                        <div class="service-features">
+                            <span>✓ Custom Design</span>
+                            <span>✓ Multiple Revisions</span>
+                            <span>✓ Brand Guidelines</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Development -->
+            <div id="business-dev" class="service-category business-dev">
+                <div class="service-category-header">
+                    <span class="icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M4 17l8-8 8 8" stroke="#ffd600" stroke-width="2" fill="none"/><path d="M12 9V21" stroke="#ffd600" stroke-width="2" fill="none"/></svg>
+                    </span>
+                    <h3>Business Development</h3>
+                </div>
+                
+                <div class="service-grid">
+                    <div class="service-card">
+                        <div class="service-icon"></div>
+                        <h4>Strategic Planning</h4>
+                        <p class="service-description">Comprehensive business strategy development and implementation. Plan your path to success with expert guidance.</p>
+                        <div class="service-features">
+                            <span>✓ SWOT Analysis</span>
+                            <span>✓ Goal Setting</span>
+                            <span>✓ Implementation Plan</span>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"></div>
+                        <h4>Financial Consulting</h4>
+                        <p class="service-description">Financial analysis, planning, and optimization strategies. Improve your financial performance and profitability.</p>
+                        <div class="service-features">
+                            <span>✓ Financial Analysis</span>
+                            <span>✓ Budget Planning</span>
+                            <span>✓ Cost Optimization</span>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"></div>
+                        <h4>Branding & Scaling</h4>
+                        <p class="service-description">Brand development and business scaling strategies. Grow your business with effective branding and expansion plans.</p>
+                        <div class="service-features">
+                            <span>✓ Brand Strategy</span>
+                            <span>✓ Market Expansion</span>
+                            <span>✓ Growth Planning</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Training Programs -->
+            <div id="training-prog" class="service-category training-prog">
+                <div class="service-category-header">
+                    <span class="icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M12 3L2 9l10 6 10-6-10-6z" stroke="#ffd600" stroke-width="2" fill="none"/><path d="M2 9v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9" stroke="#ffd600" stroke-width="2" fill="none"/><path d="M6 17v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2" stroke="#ffd600" stroke-width="2" fill="none"/></svg>
+                    </span>
+                    <h3>Training Programs</h3>
+                </div>
+                
+                <div class="service-grid">
+                    <div class="service-card">
+                        <div class="service-icon"></div>
+                        <h4>2-Day SME Workshops</h4>
+                        <p class="service-description">Intensive workshops covering essential business skills and knowledge. Hands-on training for practical business success.</p>
+                        <div class="service-features">
+                            <span>✓ Practical Training</span>
+                            <span>✓ Certificate</span>
+                            <span>✓ Materials Included</span>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"></div>
+                        <h4>Online Registration Tutorials</h4>
+                        <p class="service-description">Step-by-step guidance for online business registration processes. Learn to navigate government portals efficiently.</p>
+                        <div class="service-features">
+                            <span>✓ Video Tutorials</span>
+                            <span>✓ Live Support</span>
+                            <span>✓ Reference Guide</span>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"></div>
+                        <h4>Importing from China</h4>
+                        <p class="service-description">Specialized training on importing goods from Chinese markets. Learn the complete import process and best practices.</p>
+                        <div class="service-features">
+                            <span>✓ Import Procedures</span>
+                            <span>✓ Supplier Selection</span>
+                            <span>✓ Quality Control</span>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"></div>
+                        <h4>Loan Applications</h4>
+                        <p class="service-description">Guidance on loan application processes and requirements. Increase your chances of approval with expert advice.</p>
+                        <div class="service-features">
+                            <span>✓ Application Review</span>
+                            <span>✓ Document Preparation</span>
+                            <span>✓ Follow-up Support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book Now Button Section -->
+            <div class="book-now-section">
+                <div class="book-now-content">
+                    <h3>Ready to Get Started?</h3>
+                    <p>Contact us to discuss your specific needs and get a personalized quote for our services.</p>
+                    <button id="bookNowBtn" class="book-now-btn">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Book Our Services</h2>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="serviceCategory">Service Category:</label>
+                    <select id="serviceCategory" required>
+                        <option value="">Select a service category</option>
+                        <option value="Core SME Services">Core SME Services</option>
+                        <option value="Business Development">Business Development</option>
+                        <option value="Training Programs">Training Programs</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Select Services (Choose one or more):</label>
+                    <div id="servicesCheckboxes" class="services-checkboxes">
+                        <p class="no-category-selected">Please select a service category first</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="clientName">Full Name:</label>
+                    <input type="text" id="clientName" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientEmail">Email:</label>
+                    <input type="email" id="clientEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientPhone">Phone:</label>
+                    <input type="tel" id="clientPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientLocation">Location:</label>
+                    <input type="text" id="clientLocation" required>
+                </div>
+                <div class="form-group">
+                    <label for="preferredDate">Preferred Date:</label>
+                    <input type="date" id="preferredDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="additionalNotes">Additional Notes:</label>
+                    <textarea id="additionalNotes" rows="3" placeholder="Tell us more about your specific needs..."></textarea>
+                </div>
+                <button type="submit" class="submit-booking-btn">Submit Booking</button>
+            </form>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3><i class="footer-icon"></i> Yage-O Veins Trading</h3>
+                <p>Serving Papua New Guinea with professional SME consultancy services. We help businesses grow and succeed through strategic planning, training, and comprehensive business development solutions.</p>
+                <p><span class="footer-contact-icon">📞</span> +675 74467511</p>
+                <p><span class="footer-contact-icon">✉️</span> smeconsultancy47@gmail.com</p>
+                <p><span class="footer-contact-icon">📍</span> K91 Building, Kainantu, EHP</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="training.html">Training</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Connect With Us</h4>
+                <ul>
+                    <li><span class="footer-social-icon"> 
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffd600" style="vertical-align:middle;"><path d="M22.675 0h-21.35C.595 0 0 .592 0 1.326v21.348C0 23.408.595 24 1.325 24h11.495v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.406 24 24 23.408 24 22.674V1.326C24 .592 23.406 0 22.675 0"/></svg>
+                    </span>
+                    <a href="https://www.facebook.com/profile.php?id=61569883771817">Facebook</a></li>
+                    <li><span class="footer-social-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffd600" style="vertical-align:middle;"><path d="M12 13.065L2.4 6.6V18h19.2V6.6L12 13.065zM12 11.065L21.6 4.6H2.4L12 11.065z"/></svg>
+                    </span>
+                    <a href="mailto:smeconsultancy47@gmail.com">Email Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <hr>
+            <p>&copy; 2025 Yage-O Veins Trading. All rights reserved.</p>
+            <p class="footer-tagline">Serving Papua New Guinea with professional excellence</p>
+        </div>
+    </footer>
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="admin-modal">
+        <div class="admin-modal-content">
+            <div class="admin-modal-header">
+                <h2><i class="fas fa-lock"></i> Admin Access</h2>
+                <span class="admin-close" onclick="closeAdminLogin()">&times;</span>
+            </div>
+            <div class="admin-modal-body">
+                <div class="admin-logo">
+                    <img src="../../Pictures/logo.png" alt="Yage-O Veins Trading Logo">
+                    <h3>Yage-O Veins Trading</h3>
+                    <p>Administrative Dashboard</p>
+                </div>
+                <form id="adminLoginForm" class="admin-login-form">
+                    <div class="form-group">
+                        <label for="adminUsername">
+                            <i class="fas fa-user"></i> Username
+                        </label>
+                        <input type="text" id="adminUsername" name="username" required placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">
+                            <i class="fas fa-key"></i> Password
+                        </label>
+                        <input type="password" id="adminPassword" name="password" required placeholder="Enter password">
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe" name="remember">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                    </div>
+                    <button type="submit" class="admin-login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                <div class="admin-help">
+                    <p><i class="fas fa-info-circle"></i> Contact system administrator for access credentials</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../JavaScript/navigation.js"></script>
+    <script src="../JavaScript/api.js"></script>
+    <script src="../JavaScript/public-sync.js"></script>
+    <script src="../JavaScript/home.js"></script>
+    <script src="../JavaScript/service.js"></script>
+    <script src="../JavaScript/admin-login.js"></script>
+</body>
+</html> 

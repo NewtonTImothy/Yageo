@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Yage-O Veins Trading</title>
+    <link rel="icon" type="image/png" href="../../Pictures/logo.png">
+    <link rel="stylesheet" href="../Pages/css/admin.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="../../Pictures/logo.png" alt="Yage-O Veins Trading Logo">
+                <span>Yage-O Veins Trading Admin</span>
+            </div>
+            <div class="hamburger" id="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links">
+                <li class="close-btn" id="close-menu" style="text-align:right;">
+                    <button aria-label="Close menu" style="background:none;border:none;font-size:2rem;color:#fff;cursor:pointer;">&times;</button>
+                </li>
+                <li><a href="index.html">Home (Public)</a></li>
+                <li><a href="admin.html" class="active">Dashboard</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="admin-main">
+        <div class="admin-container">
+            <h1>Admin Dashboard</h1>
+            <p class="dashboard-intro">Manage client inquiries and bookings.</p>
+
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-tab="contact-messages">Contact Messages</button>
+                <button class="tab-btn" data-tab="training-bookings">Training Bookings</button>
+                <button class="tab-btn" data-tab="service-bookings">Service Bookings</button>
+                <button class="tab-btn" data-tab="training-schedule-bookings">Training Schedule Bookings</button>
+                <button class="tab-btn" data-tab="services-page-bookings">Services Page Bookings</button>
+            </div>
+
+            <div class="tab-content">
+                <div id="contact-messages-tab" class="tab-pane active">
+                    <h2>Contact Messages</h2>
+                    <div class="data-table-container">
+                        <table id="contactMessagesTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Subject</th>
+                                    <th>Message</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data will be loaded here by JavaScript -->
+                            </tbody>
+                        </table>
+                        <p class="no-data-message" id="noContactMessages">No contact messages found.</p>
+                    </div>
+                </div>
+
+                <div id="training-bookings-tab" class="tab-pane">
+                    <h2>Training Bookings</h2>
+                    <div class="data-table-container">
+                        <table id="trainingBookingsTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Type</th>
+                                    <th>Venue</th>
+                                    <th>Date</th>
+                                    <th>Participants</th>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Business Name</th>
+                                    <th>Province</th>
+                                    <th>City</th>
+                                    <th>Experience Level</th>
+                                    <th>Business Type</th>
+                                    <th>Requirements</th>
+                                    <th>Notes</th>
+                                    <th>Submitted At</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data will be loaded here by JavaScript -->
+                            </tbody>
+                        </table>
+                        <p class="no-data-message" id="noTrainingBookings">No training bookings found.</p>
+                    </div>
+                </div>
+
+                <div id="service-bookings-tab" class="tab-pane">
+                    <h2>Service Bookings</h2>
+                    <div class="data-table-container">
+                        <table id="serviceBookingsTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Service Type</th>
+                                    <th>Description</th>
+                                    <th>Business Name</th>
+                                    <th>Business Type</th>
+                                    <th>Contact Name</th>
+                                    <th>Contact Email</th>
+                                    <th>Contact Phone</th>
+                                    <th>Duration</th>
+                                    <th>Urgency</th>
+                                    <th>Business Age</th>
+                                    <th>Employees</th>
+                                    <th>Address</th>
+                                    <th>Position</th>
+                                    <th>Preferred Contact</th>
+                                    <th>Best Time</th>
+                                    <th>Budget</th>
+                                    <th>Start Date</th>
+                                    <th>Additional Info</th>
+                                    <th>Submitted At</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data will be loaded here by JavaScript -->
+                            </tbody>
+                        </table>
+                        <p class="no-data-message" id="noServiceBookings">No service bookings found.</p>
+                    </div>
+                </div>
+
+                <div id="training-schedule-bookings-tab" class="tab-pane">
+                    <h2>Training Schedule Bookings</h2>
+                    <div class="data-table-container">
+                        <table id="trainingScheduleBookingsTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Venue</th>
+                                    <th>Date</th>
+                                    <th>Location</th>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Business Name</th>
+                                    <th>Participants</th>
+                                    <th>Special Requirements</th>
+                                    <th>Submitted At</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data will be loaded here by JavaScript -->
+                            </tbody>
+                        </table>
+                        <p class="no-data-message" id="noTrainingScheduleBookings">No training schedule bookings found.</p>
+                    </div>
+                </div>
+
+                <div id="services-page-bookings-tab" class="tab-pane">
+                    <h2>Services Page Bookings</h2>
+                    <div class="data-table-container">
+                        <table id="servicesPageBookingsTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Category</th>
+                                    <th>Selected Services</th>
+                                    <th>Client Name</th>
+                                    <th>Client Email</th>
+                                    <th>Client Phone</th>
+                                    <th>Client Location</th>
+                                    <th>Preferred Date</th>
+                                    <th>Additional Notes</th>
+                                    <th>Submitted At</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data will be loaded here by JavaScript -->
+                            </tbody>
+                        </table>
+                        <p class="no-data-message" id="noServicesPageBookings">No services page bookings found.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-bottom">
+            <hr>
+            <p>&copy; 2025 Yage-O Veins Trading. All rights reserved.</p>
+            <p class="footer-tagline">Admin Panel</p>
+        </div>
+    </footer>
+
+    <script src="../Pages/JavaScript/navigation.js"></script>
+    <script src="../Pages/JavaScript/api.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

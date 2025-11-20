@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Training & Workshops - Yage-O Veins Trading</title>
+    <link rel="icon" type="image/png" href="../../Pictures/logo.png">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/training.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="../../Pictures/logo.png" alt="Yage-O Veins Trading Logo">
+                <span>Yage-O Veins Trading</span>
+            </div>
+            <div class="hamburger" id="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="service.html">Services</a></li>
+                <li><a href="training.html" class="active">Training</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="Bookusnow.html">Book Us Now</a></li>
+                <li class="admin-link">
+                    <a href="#" onclick="openAdminLogin()" class="admin-gear">
+                        <i class="fas fa-cog"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1>Training & Workshops</h1>
+        <p>Upskill your business with our practical SME training programs and workshops.</p>
+    </section>
+    
+    <!-- Our Training Programs Section -->
+    <section class="about-section">
+        <h2>Our Training Programs</h2>
+        <p class="about-desc">We offer a range of training options to help you and your team succeed in business.</p>
+        <div class="features">
+            <div class="feature-card service-bg">
+                <h3><span>📚</span> 2-Day SME Workshops</h3>
+                <p>Intensive, hands-on workshops covering essential business skills for SMEs in PNG. Learn business planning, financial management, marketing strategies, and operational excellence.</p>
+            </div>
+            <div class="feature-card ipa-bg">
+                <h3><span>💻</span> Online Registration Tutorials</h3>
+                <p>Step-by-step video guides for registering your business online with IPA and IRC. Master digital compliance and streamline your business registration process.</p>
+            </div>
+            <div class="feature-card reach-bg">
+                <h3><span>🚢</span> Importing from China</h3>
+                <p>Learn the process, requirements, and best practices for importing goods from China. Understand customs procedures, documentation, and cost-effective sourcing strategies.</p>
+            </div>
+            <div class="feature-card service-bg">
+                <h3><span>💰</span> Loan Applications</h3>
+                <p>Guidance and tips for preparing and submitting successful SME loan applications. Learn how to present your business case and secure funding for growth.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Training Schedule Section -->
+    <section class="training-schedule-section">
+        <div class="container">
+            <h2>2025 SME Training Schedule</h2>
+            <p class="schedule-subtitle">Comprehensive 2-Day Training Programs Across All 22 Provinces</p>
+            
+            <!-- Filter Controls -->
+            <div class="filter-controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search by venue, location, or province...">
+                </div>
+                <div class="filter-dropdowns">
+                    <select id="provinceFilter">
+                        <option value="">All Provinces</option>
+                        <option value="National Capital District">National Capital District</option>
+                        <option value="Morobe">Morobe</option>
+                        <option value="Eastern Highlands">Eastern Highlands</option>
+                        <option value="Western Highlands">Western Highlands</option>
+                        <option value="East New Britain">East New Britain</option>
+                        <option value="West New Britain">West New Britain</option>
+                        <option value="Madang">Madang</option>
+                        <option value="Milne Bay">Milne Bay</option>
+                        <option value="Central">Central</option>
+                        <option value="Gulf">Gulf</option>
+                        <option value="Oro">Oro</option>
+                        <option value="Simbu">Simbu</option>
+                        <option value="Enga">Enga</option>
+                        <option value="Southern Highlands">Southern Highlands</option>
+                        <option value="Western">Western</option>
+                        <option value="Sandaun">Sandaun</option>
+                        <option value="Manus">Manus</option>
+                        <option value="New Ireland">New Ireland</option>
+                        <option value="Bougainville">Bougainville</option>
+                        <option value="Hela">Hela</option>
+                        <option value="Jiwaka">Jiwaka</option>
+                    </select>
+                    <select id="monthFilter">
+                        <option value="">All Months</option>
+                        <option value="January">January 2024</option>
+                        <option value="February">February 2024</option>
+                        <option value="March">March 2024</option>
+                        <option value="April">April 2024</option>
+                        <option value="May">May 2024</option>
+                        <option value="June">June 2024</option>
+                        <option value="July">July 2024</option>
+                        <option value="August">August 2024</option>
+                        <option value="September">September 2024</option>
+                        <option value="October">October 2024</option>
+                        <option value="November">November 2024</option>
+                        <option value="December">December 2024</option>
+                    </select>
+                </div>
+                <button id="resetFilters" class="reset-btn">Reset Filters</button>
+            </div>
+            
+            <!-- Training Schedule Grid -->
+            <div class="training-grid" id="trainingGrid">
+                <!-- Training schedules will be loaded dynamically from the database -->
+
+                 March 2024 -->
+               <!-- <div class="training-card" data-province="Western Highlands" data-month="March">
+                    <div class="card-header">
+                        <h3>Highlands Hotel</h3>
+                        <span class="training-type">2-Day SME Workshop</span>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <span class="icon">📅</span>
+                            <span>March 4-5, 2024</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">📍</span>
+                            <span>Western Highlands - Mount Hagen</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">⏰</span>
+                            <span>9:00 AM - 5:00 PM Daily</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">👥</span>
+                            <span>Limited to 30 participants</span>
+                        </div>
+                    </div>
+                    <div class="card-description">
+                        <p>Highlands Business Summit: Coffee & Agriculture Business</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="book-btn" onclick="bookTraining('Highlands Hotel', 'March 4-5, 2024', 'Mount Hagen')">Book Space Now</button>
+                        <button class="details-btn" onclick="showDetails('Highlands Hotel')">View Details</button>
+                    </div>
+                </div>
+
+                <div class="training-card" data-province="Madang" data-month="March">
+                    <div class="card-header">
+                        <h3>Madang Resort Hotel</h3>
+                        <span class="training-type">2-Day SME Workshop</span>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <span class="icon">📅</span>
+                            <span>March 18-19, 2024</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">📍</span>
+                            <span>Madang - Madang Town</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">⏰</span>
+                            <span>9:00 AM - 5:00 PM Daily</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">👥</span>
+                            <span>Limited to 25 participants</span>
+                        </div>
+                    </div>
+                    <div class="card-description">
+                        <p>Coastal Business Development: Tourism & Fisheries</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="book-btn" onclick="bookTraining('Madang Resort Hotel', 'March 18-19, 2024', 'Madang Town')">Book Space Now</button>
+                        <button class="details-btn" onclick="showDetails('Madang Resort Hotel')">View Details</button>
+                    </div>
+                </div>
+
+               April 2024 -->
+                <!--<div class="training-card" data-province="Milne Bay" data-month="April">
+                    <div class="card-header">
+                        <h3>Alotau International Hotel</h3>
+                        <span class="training-type">2-Day SME Workshop</span>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <span class="icon">📅</span>
+                            <span>April 8-9, 2024</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">📍</span>
+                            <span>Milne Bay - Alotau</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">⏰</span>
+                            <span>9:00 AM - 5:00 PM Daily</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">👥</span>
+                            <span>Limited to 20 participants</span>
+                        </div>
+                    </div>
+                    <div class="card-description">
+                        <p>Island Business Development: Tourism & Marine Resources</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="book-btn" onclick="bookTraining('Alotau International Hotel', 'April 8-9, 2024', 'Alotau')">Book Space Now</button>
+                        <button class="details-btn" onclick="showDetails('Alotau International Hotel')">View Details</button>
+                    </div>
+                </div>
+
+                <div class="training-card" data-province="Central" data-month="April">
+                    <div class="card-header">
+                        <h3>Port Moresby Golf Club</h3>
+                        <span class="training-type">2-Day SME Workshop</span>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <span class="icon">📅</span>
+                            <span>April 22-23, 2024</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">📍</span>
+                            <span>Central - Port Moresby</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">⏰</span>
+                            <span>9:00 AM - 5:00 PM Daily</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">👥</span>
+                            <span>Limited to 30 participants</span>
+                        </div>
+                    </div>
+                    <div class="card-description">
+                        <p>Central Province Business Excellence: Service & Retail Focus</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="book-btn" onclick="bookTraining('Port Moresby Golf Club', 'April 22-23, 2024', 'Port Moresby')">Book Space Now</button>
+                        <button class="details-btn" onclick="showDetails('Port Moresby Golf Club')">View Details</button>
+                    </div>
+                </div>
+
+              May 2024 -->
+                <!--<div class="training-card" data-province="Gulf" data-month="May">
+                    <div class="card-header">
+                        <h3>Kerema Guest House</h3>
+                        <span class="training-type">2-Day SME Workshop</span>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <span class="icon">📅</span>
+                            <span>May 6-7, 2024</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">📍</span>
+                            <span>Gulf - Kerema</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">⏰</span>
+                            <span>9:00 AM - 5:00 PM Daily</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">👥</span>
+                            <span>Limited to 20 participants</span>
+                        </div>
+                    </div>
+                    <div class="card-description">
+                        <p>Gulf Province Business Development: Agriculture & Fisheries</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="book-btn" onclick="bookTraining('Kerema Guest House', 'May 6-7, 2024', 'Kerema')">Book Space Now</button>
+                        <button class="details-btn" onclick="showDetails('Kerema Guest House')">View Details</button>
+                    </div>
+                </div>
+
+                <div class="training-card" data-province="Oro" data-month="May">
+                    <div class="card-header">
+                        <h3>Popondetta Hotel</h3>
+                        <span class="training-type">2-Day SME Workshop</span>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <span class="icon">📅</span>
+                            <span>May 20-21, 2024</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">📍</span>
+                            <span>Oro - Popondetta</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">⏰</span>
+                            <span>9:00 AM - 5:00 PM Daily</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">👥</span>
+                            <span>Limited to 25 participants</span>
+                        </div>
+                    </div>
+                    <div class="card-description">
+                        <p>Oro Province Business Growth: Cocoa & Agriculture</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="book-btn" onclick="bookTraining('Popondetta Hotel', 'May 20-21, 2024', 'Popondetta')">Book Space Now</button>
+                        <button class="details-btn" onclick="showDetails('Popondetta Hotel')">View Details</button>
+                    </div>
+                </div>
+
+               June 2024 -->
+                <!--<div class="training-card" data-province="Simbu" data-month="June">
+                    <div class="card-header">
+                        <h3>Kundiawa Hotel</h3>
+                        <span class="training-type">2-Day SME Workshop</span>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <span class="icon">📅</span>
+                            <span>June 3-4, 2024</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">📍</span>
+                            <span>Simbu - Kundiawa</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">⏰</span>
+                            <span>9:00 AM - 5:00 PM Daily</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">👥</span>
+                            <span>Limited to 25 participants</span>
+                        </div>
+                    </div>
+                    <div class="card-description">
+                        <p>Simbu Business Excellence: Coffee & Highland Agriculture</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="book-btn" onclick="bookTraining('Kundiawa Hotel', 'June 3-4, 2024', 'Kundiawa')">Book Space Now</button>
+                        <button class="details-btn" onclick="showDetails('Kundiawa Hotel')">View Details</button>
+                    </div>
+                </div>
+
+                <div class="training-card" data-province="Enga" data-month="June">
+                    <div class="card-header">
+                        <h3>Wabag Lodge</h3>
+                        <span class="training-type">2-Day SME Workshop</span>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <span class="icon">📅</span>
+                            <span>June 17-18, 2024</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">📍</span>
+                            <span>Enga - Wabag</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">⏰</span>
+                            <span>9:00 AM - 5:00 PM Daily</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">👥</span>
+                            <span>Limited to 20 participants</span>
+                        </div>
+                    </div>
+                    <div class="card-description">
+                        <p>Enga Business Development: Mining Support Services</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="book-btn" onclick="bookTraining('Wabag Lodge', 'June 17-18, 2024', 'Wabag')">Book Space Now</button>
+                        <button class="details-btn" onclick="showDetails('Wabag Lodge')">View Details</button>
+                    </div>
+                </div>-->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3><i class="footer-icon"></i> Yage-O Veins Trading</h3>
+                <p>Serving Papua New Guinea with professional SME consultancy services. We help businesses grow and succeed through strategic planning, training, and comprehensive business development solutions.</p>
+                <p><span class="footer-contact-icon">📞</span> +675 74467511</p>
+                <p><span class="footer-contact-icon">✉️</span> smeconsultancy47@gmail.com</p>
+                <p><span class="footer-contact-icon">📍</span> K91 Building, Kainantu, EHP</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="training.html">Training</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Connect With Us</h4>
+                <ul>
+                    <li><span class="footer-social-icon"> 
+                        <!-- Facebook SVG -->
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffd600" style="vertical-align:middle;"><path d="M22.675 0h-21.35C.595 0 0 .592 0 1.326v21.348C0 23.408.595 24 1.325 24h11.495v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.406 24 24 23.408 24 22.674V1.326C24 .592 23.406 0 22.675 0"/></svg>
+                    </span>
+                    <a href="https://www.facebook.com/profile.php?id=61569883771817">Facebook</a></li>
+                    <li><span class="footer-social-icon">
+                        <!-- Email SVG -->
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffd600" style="vertical-align:middle;"><path d="M12 13.065L2.4 6.6V18h19.2V6.6L12 13.065zM12 11.065L21.6 4.6H2.4L12 11.065z"/></svg>
+                    </span>
+                    <a href="mailto:smeconsultancy47@gmail.com">Email Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <hr>
+            <p>&copy; 2025 Yage-O Veins Trading. All rights reserved.</p>
+            <p class="footer-tagline">Serving Papua New Guinea with professional excellence</p>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Book Training Space</h2>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="trainingVenue">Training Venue:</label>
+                    <input type="text" id="trainingVenue" name="trainingVenue" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="trainingDate">Training Date:</label>
+                    <input type="text" id="trainingDate" name="trainingDate" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="trainingLocation">Location:</label>
+                    <input type="text" id="trainingLocation" name="trainingLocation" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="fullName">Full Name *:</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number *:</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="businessName">Business Name:</label>
+                    <input type="text" id="businessName" name="businessName">
+                </div>
+                <div class="form-group">
+                    <label for="participants">Number of Participants:</label>
+                    <select id="participants" name="participants">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="specialRequirements">Special Requirements:</label>
+                    <textarea id="specialRequirements" name="specialRequirements" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Confirm Booking</button>
+                    <button type="button" class="cancel-btn" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="admin-modal">
+        <div class="admin-modal-content">
+            <div class="admin-modal-header">
+                <h2><i class="fas fa-lock"></i> Admin Access</h2>
+                <span class="admin-close" onclick="closeAdminLogin()">&times;</span>
+            </div>
+            <div class="admin-modal-body">
+                <div class="admin-logo">
+                    <img src="../../Pictures/logo.png" alt="Yage-O Veins Trading Logo">
+                    <h3>Yage-O Veins Trading</h3>
+                    <p>Administrative Dashboard</p>
+                </div>
+                <form id="adminLoginForm" class="admin-login-form">
+                    <div class="form-group">
+                        <label for="adminUsername">
+                            <i class="fas fa-user"></i> Username
+                        </label>
+                        <input type="text" id="adminUsername" name="username" required placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">
+                            <i class="fas fa-key"></i> Password
+                        </label>
+                        <input type="password" id="adminPassword" name="password" required placeholder="Enter password">
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe" name="remember">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                    </div>
+                    <button type="submit" class="admin-login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                <div class="admin-help">
+                    <p><i class="fas fa-info-circle"></i> Contact system administrator for access credentials</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../JavaScript/navigation.js"></script>
+    <script src="../JavaScript/api.js"></script>
+    <script src="../JavaScript/public-sync.js"></script>
+    <script src="../JavaScript/training.js"></script>
+    <script src="../JavaScript/admin-login.js"></script>
+</body>

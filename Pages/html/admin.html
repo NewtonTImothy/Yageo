@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Dashboard | Yage-O Veins Trading</title>
+    <link rel="icon" type="image/png" href="../../Pictures/logo.png" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="../../Pictures/logo.png" alt="Yage-O Veins Trading Logo" />
+                <span>Yage-O Veins Trading Admin</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../html/index.html"><i class="fas fa-home"></i> Home (Public)</a></li>
+                <li><a href="admin.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="admin-main">
+        <div class="admin-container">
+            <div class="dashboard-header">
+                <div class="breadcrumb">
+                    <a href="../html/index.html"><i class="fas fa-home"></i> Home</a>
+                    <span class="breadcrumb-separator"><i class="fas fa-chevron-right"></i></span>
+                    <span class="current-page">Admin Dashboard</span>
+                </div>
+                <h1><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h1>
+                <p>Manage client inquiries, bookings, training schedules, and website content.</p>
+                            <div class="dashboard-actions">
+                <div class="system-status">
+                    <span class="status-indicator online"></span>
+                    <span class="status-text">System Online</span>
+                </div>
+                <div class="last-updated">
+                    <i class="fas fa-clock"></i>
+                    <span id="lastUpdated">Last updated: Just now</span>
+                </div>
+                <button class="btn-secondary" onclick="refreshDashboard()">
+                    <i class="fas fa-sync-alt"></i> Refresh Data
+                </button>
+                <button class="btn-secondary" onclick="exportData()">
+                    <i class="fas fa-download"></i> Export Data
+                </button>
+            </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalBookings">0</h3>
+                        <p>Total Bookings</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalMessages">0</h3>
+                        <p>Contact Messages</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalSchedules">0</h3>
+                        <p>Training Schedules</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalServices">0</h3>
+                        <p>Active Services</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions Section -->
+            <div class="quick-actions">
+                <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                <div class="quick-actions-grid">
+                    <button class="quick-action-btn" onclick="openScheduleModal()">
+                        <i class="fas fa-calendar-plus"></i>
+                        <span>Add Schedule</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="openServiceModal()">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Add Service</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="openVenueModal()">
+                        <i class="fas fa-map-marker-plus"></i>
+                        <span>Add Venue</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="viewRecentBookings()">
+                        <i class="fas fa-clock"></i>
+                        <span>Recent Bookings</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-tab="training-schedules">
+                    <i class="fas fa-calendar-alt"></i> Training Schedules
+                </button>
+                <button class="tab-btn" data-tab="training-bookings">
+                    <i class="fas fa-users"></i> Training Bookings
+                </button>
+                <button class="tab-btn" data-tab="service-bookings">
+                    <i class="fas fa-tools"></i> Service Bookings
+                </button>
+                <button class="tab-btn" data-tab="contact-messages">
+                    <i class="fas fa-envelope"></i> Contact Messages
+                </button>
+                <button class="tab-btn" data-tab="bookusnow-bookings">
+                    <i class="fas fa-handshake"></i> Book Us Now
+                </button>
+                <button class="tab-btn" data-tab="services">
+                    <i class="fas fa-cogs"></i> Services
+                </button>
+                <button class="tab-btn" data-tab="training-venues">
+                    <i class="fas fa-map-marker-alt"></i> Training Venues
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- Training Schedules Tab -->
+                <div id="training-schedules-tab" class="tab-pane active">
+                    <div class="crud-controls">
+                        <button id="addScheduleBtn" class="btn-primary">
+                            <i class="fas fa-plus"></i> Add New Schedule
+                        </button>
+                        <div class="search-box">
+                            <input type="text" id="scheduleSearch" placeholder="Search schedules...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+
+                    <div class="data-table-container">
+                        <table id="trainingSchedulesTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Venue</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Available Slots</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <p class="no-data-message" id="noTrainingSchedules" style="display:none;">
+                            <i class="fas fa-info-circle"></i> No training schedules found.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Training Bookings Tab -->
+                <div id="training-bookings-tab" class="tab-pane">
+                    <div class="crud-controls">
+                        <div class="search-box">
+                            <input type="text" id="trainingBookingSearch" placeholder="Search bookings...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+
+                    <div class="data-table-container">
+                        <table id="trainingBookingsTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Venue</th>
+                                    <th>Date</th>
+                                    <th>Client Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Participants</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <p class="no-data-message" id="noTrainingBookings" style="display:none;">
+                            <i class="fas fa-info-circle"></i> No training bookings found.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service Bookings Tab -->
+                <div id="service-bookings-tab" class="tab-pane">
+                    <div class="crud-controls">
+                        <div class="search-box">
+                            <input type="text" id="serviceBookingSearch" placeholder="Search service bookings...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+
+                    <div class="data-table-container">
+                        <table id="serviceBookingsTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Category</th>
+                                    <th>Services</th>
+                                    <th>Client Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Preferred Date</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <p class="no-data-message" id="noServiceBookings" style="display:none;">
+                            <i class="fas fa-info-circle"></i> No service bookings found.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Contact Messages Tab -->
+                <div id="contact-messages-tab" class="tab-pane">
+                    <div class="crud-controls">
+                        <div class="search-box">
+                            <input type="text" id="contactSearch" placeholder="Search messages...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+
+                    <div class="data-table-container">
+                        <table id="contactMessagesTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Subject</th>
+                                    <th>Message</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <p class="no-data-message" id="noContactMessages" style="display:none;">
+                            <i class="fas fa-info-circle"></i> No contact messages found.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Book Us Now Tab -->
+                <div id="bookusnow-bookings-tab" class="tab-pane">
+                    <div class="crud-controls">
+                        <div class="search-box">
+                            <input type="text" id="bookusnowSearch" placeholder="Search bookings...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+
+                    <div class="data-table-container">
+                        <table id="bookusnowBookingsTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Service Type</th>
+                                    <th>Client Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Business Name</th>
+                                    <th>Preferred Date</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <p class="no-data-message" id="noBookusnowBookings" style="display:none;">
+                            <i class="fas fa-info-circle"></i> No Book Us Now bookings found.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Services Tab -->
+                <div id="services-tab" class="tab-pane">
+                    <div class="crud-controls">
+                        <button id="addServiceBtn" class="btn-primary">
+                            <i class="fas fa-plus"></i> Add New Service
+                        </button>
+                        <div class="search-box">
+                            <input type="text" id="serviceSearch" placeholder="Search services...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+
+                    <div class="data-table-container">
+                        <table id="servicesTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Description</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <p class="no-data-message" id="noServices" style="display:none;">
+                            <i class="fas fa-info-circle"></i> No services found.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Training Venues Tab -->
+                <div id="training-venues-tab" class="tab-pane">
+                    <div class="crud-controls">
+                        <button id="addVenueBtn" class="btn-primary">
+                            <i class="fas fa-plus"></i> Add New Venue
+                        </button>
+                        <div class="search-box">
+                            <input type="text" id="venueSearch" placeholder="Search venues...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+
+                    <div class="data-table-container">
+                        <table id="trainingVenuesTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Location</th>
+                                    <th>Province</th>
+                                    <th>Capacity</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <p class="no-data-message" id="noTrainingVenues" style="display:none;">
+                            <i class="fas fa-info-circle"></i> No training venues found.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Templates -->
+    
+    <!-- Training Schedule Modal -->
+    <div id="scheduleModal" class="modal">
+        <div class="modal-content schedule-modal">
+            <div class="modal-header">
+                <h2 id="scheduleModalTitle" class="modal-title">Add Training Schedule</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="schedule-form-container">
+                <form id="scheduleForm" class="schedule-form">
+                    <div class="card-header">
+                        <h3>Training Details</h3>
+                        <span class="training-type">New Schedule</span>
+                    </div>
+                    
+                    <div class="card-details">
+                        <div class="form-group">
+                            <label for="scheduleVenue" class="detail-item">
+                                <span class="icon">📍</span>
+                                <span>Venue Name *</span>
+                            </label>
+                            <input type="text" id="scheduleVenue" name="venue" class="form-input" placeholder="Enter specific venue name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="scheduleProvince" class="detail-item">
+                                <span class="icon">🗺️</span>
+                                <span>Province *</span>
+                            </label>
+                            <select id="scheduleProvince" name="province" class="form-input" required>
+                                <option value="">Select Province</option>
+                                <option value="National Capital District">National Capital District</option>
+                                <option value="Morobe">Morobe</option>
+                                <option value="Eastern Highlands">Eastern Highlands</option>
+                                <option value="Western Highlands">Western Highlands</option>
+                                <option value="East New Britain">East New Britain</option>
+                                <option value="West New Britain">West New Britain</option>
+                                <option value="Madang">Madang</option>
+                                <option value="Milne Bay">Milne Bay</option>
+                                <option value="Central">Central</option>
+                                <option value="Gulf">Gulf</option>
+                                <option value="Oro">Oro</option>
+                                <option value="Simbu">Simbu</option>
+                                <option value="Enga">Enga</option>
+                                <option value="Southern Highlands">Southern Highlands</option>
+                                <option value="Western">Western</option>
+                                <option value="Sandaun">Sandaun</option>
+                                <option value="Manus">Manus</option>
+                                <option value="New Ireland">New Ireland</option>
+                                <option value="Bougainville">Bougainville</option>
+                                <option value="Hela">Hela</option>
+                                <option value="Jiwaka">Jiwaka</option>
+                                <option value="West Sepik">West Sepik</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="scheduleDate" class="detail-item">
+                                    <span class="icon">📅</span>
+                                    <span>Date *</span>
+                                </label>
+                                <input type="date" id="scheduleDate" name="date" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="scheduleTime" class="detail-item">
+                                    <span class="icon">⏰</span>
+                                    <span>Time *</span>
+                                </label>
+                                <input type="time" id="scheduleTime" name="time" class="form-input" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="scheduleSlots" class="detail-item">
+                                <span class="icon">👥</span>
+                                <span>Available Slots *</span>
+                            </label>
+                            <input type="number" id="scheduleSlots" name="slots" class="form-input" min="1" placeholder="Enter number of available slots" required>
+                        </div>
+                    </div>
+                    
+                    <div class="card-actions">
+                        <button type="button" class="details-btn" onclick="closeModal('scheduleModal')">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </button>
+                        <button type="submit" class="book-btn">
+                            <i class="fas fa-save"></i>
+                            Save Schedule
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Modal -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="serviceModalTitle">Add Service</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="serviceForm">
+                <div class="form-group">
+                    <label for="serviceName">Service Name *</label>
+                    <input type="text" id="serviceName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceCategory">Category *</label>
+                    <select id="serviceCategory" name="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Training">Training</option>
+                        <option value="Consultation">Consultation</option>
+                        <option value="Support">Support</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="serviceDescription">Description *</label>
+                    <textarea id="serviceDescription" name="description" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="servicePrice">Price *</label>
+                    <input type="number" id="servicePrice" name="price" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="serviceActive" name="is_active" checked>
+                        <span class="checkmark"></span>
+                        Active Service
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('serviceModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Service</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Training Venue Modal -->
+    <div id="venueModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="venueModalTitle">Add Training Venue</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="venueForm">
+                <div class="form-group">
+                    <label for="venueName">Venue Name *</label>
+                    <input type="text" id="venueName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="venueLocation">Location *</label>
+                    <input type="text" id="venueLocation" name="location" required>
+                </div>
+                <div class="form-group">
+                    <label for="venueProvince">Province *</label>
+                    <select id="venueProvince" name="province" required>
+                        <option value="">Select Province</option>
+                        <option value="National Capital District">National Capital District</option>
+                        <option value="Morobe">Morobe</option>
+                        <option value="Eastern Highlands">Eastern Highlands</option>
+                        <option value="Western Highlands">Western Highlands</option>
+                        <option value="East New Britain">East New Britain</option>
+                        <option value="West New Britain">West New Britain</option>
+                        <option value="Madang">Madang</option>
+                        <option value="Milne Bay">Milne Bay</option>
+                        <option value="Central">Central</option>
+                        <option value="Gulf">Gulf</option>
+                        <option value="Oro">Oro</option>
+                        <option value="Simbu">Simbu</option>
+                        <option value="Enga">Enga</option>
+                        <option value="Southern Highlands">Southern Highlands</option>
+                        <option value="Western">Western</option>
+                        <option value="Sandaun">Sandaun</option>
+                        <option value="Manus">Manus</option>
+                        <option value="New Ireland">New Ireland</option>
+                        <option value="Bougainville">Bougainville</option>
+                        <option value="Hela">Hela</option>
+                        <option value="Jiwaka">Jiwaka</option>
+                        <option value="West Sepik">West Sepik</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="venueCapacity">Capacity *</label>
+                    <input type="number" id="venueCapacity" name="capacity" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="venueActive" name="is_active" checked>
+                        <span class="checkmark"></span>
+                        Active Venue
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('venueModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Venue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Confirm Action</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Are you sure you want to perform this action?</p>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="closeModal('confirmModal')">Cancel</button>
+                <button type="button" class="btn-danger" id="confirmActionBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../JavaScript/ui.js"></script>
+    <script src="../JavaScript/api.js"></script>
+    <script src="../JavaScript/admin.js"></script>
+    <script src="../JavaScript/admin-auth.js"></script>
+</body>
+
+<!-- Professional Footer -->
+<footer class="admin-footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <div class="footer-logo">
+                <img src="../../Pictures/logo.png" alt="Yage-O Veins Trading Logo" />
+                <h3>Yage-O Veins Trading</h3>
+            </div>
+            <p>Professional trading education and consultation services for Papua New Guinea businesses and individuals.</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61569883771817" class="social-link"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+                <li><a href="../html/index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="../html/about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                <li><a href="../html/training.html"><i class="fas fa-graduation-cap"></i> Training</a></li>
+                <li><a href="../html/service.html"><i class="fas fa-cogs"></i> Services</a></li>
+                <li><a href="../html/contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Admin Tools</h4>
+            <ul class="footer-links">
+                <li><a href="#" onclick="switchTab('training-schedules')"><i class="fas fa-calendar-alt"></i> Training Schedules</a></li>
+                <li><a href="#" onclick="switchTab('services')"><i class="fas fa-cogs"></i> Manage Services</a></li>
+                <li><a href="#" onclick="switchTab('training-venues')"><i class="fas fa-map-marker-alt"></i> Training Venues</a></li>
+                <li><a href="#" onclick="switchTab('contact-messages')"><i class="fas fa-envelope"></i> Contact Messages</a></li>
+                <li><a href="#" onclick="switchTab('training-bookings')"><i class="fas fa-users"></i> Training Bookings</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Contact Info</h4>
+            <div class="contact-info">
+                <p><i class="fas fa-phone"></i> +675 74467511</p>
+                <p><i class="fas fa-envelope"></i> smeconsultancy47@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> K91 Building, Kainantu, EHP</p>
+                <p><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <div class="footer-bottom-content">
+            <p>&copy; 2025 Yage-O Veins Trading. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+</html>
